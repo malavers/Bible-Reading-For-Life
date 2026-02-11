@@ -1,0 +1,807 @@
+/*
+ * =======================================================
+ * @namespace css.style
+ * @version 1.0.0+260211-0537
+ * @description Styling
+ * @code_lines 664
+ * =======================================================
+ */
+/* === Global Resets and Variables === */
+:root {
+  /* Dark theme (default) */
+  --bg: #0f1115;
+  --card-bg: #171a21;
+  --card-bg-soft: #1e2229;
+  --border: #2a2f3a;
+  --text: #e6e8ee;
+  --muted: #9aa0ad;
+  --accent: #5da9ff;
+  --accent-rgb: 93, 169, 255; /* Added for rgba usage */
+  --shadow: rgba(0, 0, 0, 0.4);
+  --error: #ff6b6b;
+  --success: #4caf50;
+  --warning: #f44336;
+  --completed-tint: rgba(76, 175, 80, 0.15);
+  --pastdue-tint: rgba(244, 67, 54, 0.15);
+}
+
+.theme-light {
+  --bg: #f8f9fa;
+  --card-bg: #ffffff;
+  --card-bg-soft: #f1f3f5;
+  --border: #dee2e6;
+  --text: #212529;
+  --muted: #6c757d;
+  --accent: #0d6efd;
+  --accent-rgb: 13, 110, 253; /* Added for light theme */
+  --shadow: rgba(0, 0, 0, 0.08);
+  --error: #dc3545;
+  --success: #198754;
+  --warning: #fd7e14;
+  --completed-tint: rgba(25, 135, 84, 0.1);
+  --pastdue-tint: rgba(220, 53, 69, 0.1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding-top: 90px; /* Start with a reasonable desktop value */
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* === Header Styles === */
+/* Sticky header */
+.app-header {
+  align-items: center;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 10px var(--shadow);
+  display: flex;
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+  height: auto; /* Let content determine height */
+  justify-content: space-between;
+  left: 0;
+  min-height: 64px; /* Minimum height */
+  padding: 8px 16px;
+  position: fixed;
+  right: 0;
+  top: 0;
+  transition: background-color 0.3s;
+  z-index: 1000;
+}
+
+/* Header controls - ensure horizontal layout */
+.header-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: nowrap; /* Prevent wrapping */
+  margin-left: auto; /* Push to the right */
+}
+
+/* Navigation group */
+.nav-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 16px; /* Space between controls and nav */
+}
+
+.nav-text {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+  min-width: 80px;
+  text-align: center;
+}
+
+/* Ensure app title doesn't take too much space */
+.app-title {
+  font-size: 1.2rem;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px; /* Limit width to prevent overlap */
+}
+
+/* === Button and Icon Styles === */
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 0 2px var(--border);
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--accent); /* Added accessibility */
+}
+
+.caret {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+/* === Panel Styles === */
+.panel {
+  position: fixed;
+  inset: 10%;
+  max-width: 90vw;
+  max-height: 80vh;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 10px 30px var(--shadow);
+  overflow-y: auto;
+  z-index: 20;
+  opacity: 0;
+  transform: scale(0.96) translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.panel.open {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.panel-close {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.panel-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* === Main Content Styles === */
+
+/* Main content area should have consistent spacing */
+#app-root {
+  padding: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* === Day List and Card Styles === */
+
+/* Add a subtle background to the main content area for better visual separation */
+.day-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Increased gap for better spacing */
+}
+
+.day-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px; /* Slightly larger radius */
+  padding: 20px; /* Increased padding */
+  box-shadow: 0 4px 12px var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 8px; /* Added margin to prevent sticking to header */
+}
+
+.day-header {
+  margin: 0;
+}
+
+.day-type {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.day-reading,
+.day-memorial {
+  margin: 8px 0;
+  color: var(--text);
+}
+
+.day-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-grow: 1; /* Ensure actions fill space */
+}
+
+.day-notes {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  flex-grow: 1; /* Fill card space */
+  max-height: 50vh;
+  min-height: 100px;
+  padding: 10px;
+  resize: vertical;
+  width: 100%;
+  overflow: auto; /* Added for long notes */
+}
+
+.notes-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Use available space */
+}
+
+.notes-wrapper.collapsed .day-notes {
+  display: none; /* Hide in week mode */
+}
+
+.day-notes-toggle {
+  color: var(--accent);
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: block;
+  margin-top: 4px;
+}
+
+/* Card highlights */
+
+/* === Header Styles === */
+/* Sticky header */
+.app-header {
+  align-items: center;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 10px var(--shadow);
+  display: flex;
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+  height: auto; /* Let content determine height */
+  justify-content: space-between;
+  left: 0;
+  min-height: 64px; /* Minimum height */
+  padding: 8px 16px;
+  position: fixed;
+  right: 0;
+  top: 0;
+  transition: background-color 0.3s;
+  z-index: 1000;
+}
+
+/* Header controls - ensure horizontal layout */
+.header-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: nowrap; /* Prevent wrapping */
+  margin-left: auto; /* Push to the right */
+}
+
+/* Navigation group */
+.nav-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 16px; /* Space between controls and nav */
+}
+
+/* Header controls - ensure horizontal layout */
+.header-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: nowrap; /* Prevent wrapping */
+  margin-left: auto; /* Push to the right */
+}
+
+/* Navigation group */
+.nav-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 16px; /* Space between controls and nav */
+}
+
+/* === Empty State Styles === */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+}
+
+/* === Week Section Styles === */
+.week-section {
+  margin-bottom: 24px;
+}
+
+.current-week {
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(var(--accent-rgb), 0.08);
+}
+
+/* Growth chart styles */
+.growth-chart {
+  margin: 20px 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.growth-chart h5 {
+  margin: 0 0 10px 0;
+  font-size: 1rem;
+  color: var(--text);
+}
+/* Update the growth placeholder to avoid inline styles */
+.growth-placeholder {
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.growth-placeholder h4 {
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+/* Growth area styles */
+.growth-area {
+  margin-bottom: 16px;
+}
+
+.growth-area-header {
+  cursor: pointer;
+  padding: 12px;
+  background: var(--card-bg-soft);
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--border);
+}
+
+.growth-area-header:hover {
+  background: var(--card-bg);
+}
+
+.growth-area-content {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  background: var(--card-bg-soft);
+}
+
+.chart-fallback {
+  color: var(--muted);
+  text-align: center;
+  padding: 20px;
+}
+
+/* === Footer Styles === */
+.app-footer {
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  margin-top: 32px;
+}
+
+/* === Setup Panel Specific Styles === */
+#paste-schedule {
+  width: 100%;
+  min-height: 200px; /* Use available space */
+  resize: vertical; /* Allow resize without covering text */
+}
+
+/* ========================================================
+   Dev Mode & Error States
+   ======================================================== */
+
+/* Dev mode toggle */
+.dev-toggle {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  z-index: 9999;
+  display: flex;
+  gap: 5px;
+  box-shadow: 0 2px 10px var(--shadow);
+  font-size: 12px;
+}
+
+.dev-toggle button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+  transition: opacity 0.2s;
+}
+
+.dev-toggle button:hover {
+  opacity: 0.8;
+}
+
+.dev-toggle button:active {
+  transform: translateY(1px);
+}
+
+/* Error state */
+.error-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--error);
+  max-width: 600px;
+  margin: 40px auto;
+}
+
+.error-state h3 {
+  color: var(--error);
+  margin-bottom: 16px;
+}
+
+.error-state pre {
+  background: var(--card-bg-soft);
+  padding: 12px;
+  border-radius: 6px;
+  text-align: left;
+  margin: 20px 0;
+  font-size: 13px;
+  overflow: auto;
+  border: 1px solid var(--border);
+}
+
+.error-state button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 5px;
+  transition: background-color 0.2s;
+}
+
+.error-state button:hover {
+  background: var(--accent);
+  opacity: 0.9;
+}
+
+/* Console message styles for dev mode */
+.dev-log {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+  margin: 5px 0;
+}
+
+.dev-warning {
+  border-left: 3px solid var(--warning);
+  padding-left: 10px;
+  margin: 5px 0;
+}
+
+.dev-error {
+  border-left: 3px solid var(--error);
+  padding-left: 10px;
+  margin: 5px 0;
+}
+
+/* Debug styles */
+.debug-outline * {
+  outline: 1px solid rgba(255, 0, 0, 0.1);
+}
+
+.debug-outline *:hover {
+  outline: 2px solid rgba(255, 0, 0, 0.3);
+}
+
+/* Button active states */
+button:active {
+  transform: translateY(1px);
+}
+
+/* Loading indicator */
+.loading {
+  opacity: 0.7;
+  pointer-events: none;
+  position: relative;
+}
+
+.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid var(--accent);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Add to style.css */
+.hidden {
+  display: none !important;
+}
+
+/* Fix checkbox styling */
+.day-item.completed {
+  background-color: var(--completed-tint);
+  border-color: var(--success);
+}
+
+.day-item.past-due {
+  background-color: var(--pastdue-tint);
+  border-color: var(--warning);
+}
+
+/* Fix for checkbox appearance */
+input[type="checkbox"] {
+  accent-color: var(--success);
+}
+
+.day-item.completed input[type="checkbox"] {
+  accent-color: var(--success);
+}
+
+.day-item.past-due input[type="checkbox"] {
+  accent-color: var(--warning);
+}
+
+@media (min-width: 769px) {
+  .app-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 12px 24px;
+    height: 70px; /* Fixed height for desktop */
+  }
+  
+  .app-title {
+    grid-column: 2;
+    justify-self: center;
+    max-width: none;
+    font-size: 1.3rem;
+  }
+  
+  .nav-group {
+    grid-column: 1;
+    justify-self: start;
+    margin-left: 0;
+  }
+  
+  .header-controls {
+    grid-column: 3;
+    justify-self: end;
+    margin-left: 0;
+  }
+  
+  body {
+    padding-top: 86px; /* Header height + some spacing */
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .app-header {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 16px;
+    min-height: 130px; /* Taller for stacked layout */
+  }
+  
+  .app-title {
+    font-size: 1.2rem;
+    margin: 4px 0;
+    text-align: center;
+    width: 100%;
+  }
+  
+  .nav-group {
+    margin: 4px 0;
+  }
+  
+  .header-controls {
+    margin: 4px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  body {
+    padding-top: 150px; /* More space for stacked mobile header */
+  }
+}
+
+/* Style the import button */
+#import-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  margin-top: 16px;
+  align-self: flex-start;
+}
+
+#import-btn:hover {
+  background: color-mix(in srgb, var(--accent) 90%, black);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+#import-btn:active {
+  transform: translateY(0);
+}
+
+/* Style the setup panel content */
+#setup-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#setup-content label {
+  font-weight: 600;
+  color: var(--text);
+}
+
+#paste-schedule {
+  width: 100%;
+  min-height: 200px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-bg-soft);
+  color: var(--text);
+  font-family: monospace;
+  font-size: 14px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+#paste-schedule:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+/* Style the details/summary in setup panel */
+details {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--accent);
+  padding: 4px;
+}
+
+details pre {
+  margin-top: 8px;
+  padding: 12px;
+  background: var(--card-bg-soft);
+  border-radius: 4px;
+  overflow: auto;
+  font-size: 12px;
+  border: 1px solid var(--border);
+}
+
+/* Text mode for buttons */
+body.text-mode .icon-btn {
+  font-size: 14px;
+  padding: 0 12px;
+  width: auto;
+  min-width: 60px;
+  border-radius: 20px;
+}
+
+body.text-mode .icon-btn::before {
+  display: none; /* Hide emojis in text mode */
+}
+
+/* Text labels for each button */
+body.text-mode #theme-toggle::after { content: "Theme"; }
+body.text-mode #setup-toggle::after { content: "Setup"; }
+body.text-mode #view-toggle::after { content: "View"; }
+body.text-mode #today-toggle::after { content: "Today"; }
+body.text-mode #growth-toggle::after { content: "Growth"; }
+body.text-mode #about-toggle::after { content: "About"; }
+body.text-mode #emoji-text-toggle::after { content: "Icons"; }
+
+/* Keep some emojis visible in text mode if desired */
+body.text-mode .icon-btn {
+  gap: 6px;
+}
+
+body.text-mode .icon-btn::after {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Update emoji-text-toggle button appearance */
+#emoji-text-toggle {
+  transition: all 0.3s ease;
+}
+
+body.text-mode #emoji-text-toggle {
+  background: var(--accent);
+  color: white;
+}
+
+/* Hide emoji in text mode */
+html.text-mode .icon-btn span:first-child {
+  display: none;
+}
+
+/* Show text in text mode */
+html.text-mode .icon-btn span:last-child {
+  display: inline !important;
+  font-weight: 500;
+}
+
+/* Hide text in emoji mode */
+html:not(.text-mode) .icon-btn span:last-child {
+  display: none !important;
+}
+
+/* Toggle button styling */
+html:not(.text-mode) #emoji-text-toggle {
+  background: var(--accent);
+  color: white;
+}
+/* eof */

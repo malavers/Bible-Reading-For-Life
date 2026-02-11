@@ -1,0 +1,134 @@
+ <!--
+ =======================================================
+ @namespace index
+ @version 1.0.0+260209-0548
+ @description Main HTML file for the Bible Reading for Life web application.
+ @code_lines 159
+ =======================================================
+-->
+<html lang="en" class="theme-dark"> <!-- JS will change to theme-light -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+      content="
+        default-src 'self';
+        script-src 'self';
+        style-src 'self';
+        img-src 'self' data:;
+        font-src 'self';
+        object-src 'none';
+        base-uri 'none';
+        form-action 'self';
+      ">
+    <title>Bible Reading for Life</title>
+    <script type="module" src="app/main.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+</head>
+
+<!-- ================= HEADER ================= -->
+<header class="app-header">
+  <!-- Title -->
+  <h1 class="app-title">Bible Reading for Life</h1>
+  
+  <!-- Navigation -->
+  <div class="nav-group">
+    <button id="nav-prev" class="icon-btn" title="Previous" aria-label="Previous">◀️</button>
+    <span id="nav-text" class="nav-text">Day View</span>
+    <button id="nav-next" class="icon-btn" title="Next" aria-label="Next">▶️</button>
+  </div>
+
+  <!-- Controls -->
+  <div class="header-controls">
+    <button id="setup-toggle" class="icon-btn" title="Setup">⚙️<span>Setup</span></button>
+    <button id="view-toggle" class="icon-btn" title="Toggle View">📆<span>View</span></button>
+    <button id="today-toggle" class="icon-btn" title="Go to Today">📌<span>Today</span></button>
+    <button id="growth-toggle" class="icon-btn" title="Growth">📊<span>Growth</span></button>
+    <button id="about-toggle" class="icon-btn" title="About">❓<span>About</span></button>
+    <button id="emoji-text-toggle" class="icon-btn" title="Toggle Emoji/Text">🔤<span>Emojis</span></button>
+    <button id="theme-toggle" class="icon-btn" title="Toggle Theme">☀️<span>Theme</span></button>
+  </div>
+</header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main id="app-root">
+    <!-- Scheduler / calendar UI is rendered here -->
+  </main>
+
+  <!-- ================= SETUP PANEL ================= -->
+  <section id="setup-panel" class="panel hidden">
+    <div class="panel-header">
+      <h3>⚙️ Setup</h3>
+      <button class="panel-close">×</button>
+    </div>
+    <div class="panel-content" id="setup-content">
+      <label for="paste-schedule">Paste your schedule here:</label>
+      <details>
+        <summary>Example</summary>
+        <pre>
+    January
+    5 Isaiah 17-20
+    12 Isaiah 21-23
+    19 Isaiah 24-26
+    26 Isaiah 27-29
+
+    February
+    2 Isaiah 30-32
+        <!-- Add more sample lines as needed -->
+        </pre>
+      </details>
+      <textarea id="paste-schedule" rows="10"></textarea>
+      <button id="import-btn">Import</button>
+    </div>
+  </section>
+
+  <!-- ================= GROWTH PANEL ================= -->
+  <section id="growth-panel" class="panel hidden">
+    <div class="panel-header">
+      <h3>📊 Growth</h3>
+      <button class="panel-close">x</button>
+    </div>
+    <div class="panel-content" id="growth-content"></div>
+  </section>
+
+<!-- ================= ABOUT PANEL ================= -->
+  <section id="about-panel" class="panel hidden">
+    <div class="panel-header">
+      <h3>❓ About This Tool</h3>
+      <button class="panel-close">x</button>
+    </div>
+    <div class="panel-content about-content">
+      <!-- disclaimer unchanged -->
+      <div class="disclaimer-template">
+        <p>
+          <strong>Disclaimer:</strong><br />
+          This tool is intended solely to help individuals track their personal Bible reading progress.
+          It is provided free of charge for personal, non-commercial purposes only.
+          It stores all notes, progress, and data locally in your browser (via localStorage) and does not collect, transmit, or share any information with third parties.
+          It is not affiliated with or endorsed by Watch Tower Bible and Tract Society of Pennsylvania or any other related entity.
+          The developer acknowledges that while Jehovah is the author of the Bible, all rights to the digital tools and publications belong to their respective owners.
+          Links to JW.org and WOL are provided for convenience only.
+          Please visit the official websites
+          <a href="https://www.jw.org" target="_blank" rel="noopener noreferrer">jw.org</a>
+          or
+          <a href="https://wol.jw.org" target="_blank" rel="noopener noreferrer">wol.jw.org</a>
+          for up-to-date spiritual food.
+        </p>
+      </div>
+    </div>
+  </section>
+
+<!-- ================= FOOTER ================= -->
+  <footer class="app-footer">
+    <p>
+      Bible Reading for Life. Licensed under the
+      <a href="/LICENSE.txt">MIT License</a>
+      by Malavers 2026.
+    </p>
+  </footer>
+</body>
+</html>

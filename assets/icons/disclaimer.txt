@@ -1,0 +1,8 @@
+<strong>Disclaimer:</strong>
+This tool is intended solely to help individuals track their personal Bible reading progress.
+It is provided free of charge for personal, non-commercial purposes only.
+It stores all notes, progress, and data locally in your browser (via localStorage) and does not collect, transmit, or share any information with third parties. 
+It is not affiliated with or endorsed by Watch Tower Bible and Tract Society of Pennsylvania or any other related entity.
+The developer acknowledges that while Jehovah is the author of the Bible, all rights to the digital tools and publications belong to their respective owners.
+Links to JW.org and WOL are provided for convenience only.
+Please visit the official websites <a href="https://www.jw.org" target="_blank" rel="noopener noreferrer">jw.org</a> or <a href="https://wol.jw.org" target="_blank" rel="noopener noreferrer">wol.jw.org</a> for up-to-date spiritual food.
